@@ -1,6 +1,6 @@
 # pulse — practice lab
 
-A static, GitHub Pages-friendly alternation / CPS / sequence trainer with a Monkeytype-style interface. No build step, no account, no server.
+A static, alternation / CPS / sequence trainer with a Monkeytype-style interface. No build step, no account, no server.
 
 ## Use it
 - **First valid key press starts the timer.** No start button.
