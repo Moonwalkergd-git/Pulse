@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@700&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
+</head>
+<body>
+<div id="app">
+<header>
+  <a class="logo" id="logo" href="#"><b>pulse</b><small>practice lab</small></a>
+  <nav><button data-page="test" class="on">test</button><button data-page="stats">stats</button><button data-page="history">history</button><button id="themes-btn">themes</button><button id="cmd-btn">commands</button></nav>
+</header>
+<main>
+<section id="page-test" class="page on">
+  <div id="cfg">
+    <div id="modes"><button data-mode="alternate">alternate</button><button data-mode="cps">cps</button><button data-mode="sequence">sequence</button></div>
+    <i class="sep"></i>
+    <div id="durs"><button data-dur="5">5</button><button data-dur="10">10</button><button data-dur="15">15</button><button data-dur="30">30</button><button data-dur="60">60</button><button data-dur="custom">custom</button></div>
+    <input id="cdur" class="hide" type="number" min="1" max="600" aria-label="Custom seconds">
+    <input id="seq" class="hide" maxlength="40" spellcheck="false" aria-label="Sequence pattern" placeholder="f j f j">
+  </div>
+  <div id="stage">
+    <div id="live"><span id="timer">10</span><span id="lrate"></span><span id="lacc"></span></div>
+    <div id="arena" tabindex="0" aria-label="Test area"><div id="keys"></div><div id="hint"></div></div>
+    <div id="result" class="hide">
+      <div class="big"><div><small>rate</small><b id="r-rate">0</b></div><div><small>acc</small><b id="r-acc">0%</b></div></div>
+      <canvas id="r-chart" data-h="170"></canvas>
+      <div class="facts" id="r-facts"></div>
+      <div class="pb" id="r-pb"></div>
+    </div>
+  </div>
+</section>
+<section id="page-stats" class="page">
+  <div class="facts" id="facts"></div>
+  <h2>rate over time <select id="range"><option value="all">all time</option><option value="30">30 days</option><option value="7">7 days</option></select></h2>
+  <canvas id="s-chart" data-h="200"></canvas><div class="empty hide" id="s-empty">no sessions in this range</div>
+  <h2>consistency <span id="cons"></span></h2>
+  <canvas id="c-chart" data-h="140"></canvas><div class="empty hide" id="c-empty">finish two sessions to see this</div>
+  <h2>activity <span>last 12 weeks</span></h2>
+  <div id="hm"><div class="hmw" id="hm-m"></div><div class="hmb"><div class="hmd"><span>mon</span><span></span><span>wed</span><span></span><span>fri</span><span></span><span></span></div><div class="hmg" id="hm-g"></div></div></div>
+  <h2>key records</h2><div id="keyrec"></div>
+  <h2>modes</h2><div id="moderec"></div>
+</section>
+<section id="page-history" class="page">
+  <div class="tools"><button id="export">export</button><label>import<input type="file" id="import" accept=".json,application/json" hidden></label><button class="danger" id="clear">clear all data</button></div>
+  <div id="hist"></div>
+</section>
+</main>
+<footer><span><kbd>tab</kbd> + <kbd>enter</kbd> restart</span><span><kbd>esc</kbd> commands</span><span>data stays in this browser</span></footer>
+</div>
+<div class="ov hide" id="pal"><div class="box"><input id="pin" autocomplete="off" spellcheck="false" aria-label="Command"><ul id="pl"></ul></div></div>
+<div class="ov hide" id="bind"><div class="box bind"><b id="bt">set key</b><div class="cbox" id="cbox">press any key</div><div class="mb"><button data-mouse="left">left click</button><button data-mouse="middle">middle click</button><button data-mouse="right">right click</button></div><p>esc cancels</p></div></div>
+<div id="toast" role="status"></div>
+<script src="assets/js/app.js?v=3"></script>
+</body>
+</html>
